@@ -1,0 +1,335 @@
+/*
+ * Fulcrum Physiotherapy — design tokens (Range).
+ * The ONLY file with raw colours, fonts, sizes and spacing.
+ *
+ * The idea: a quiet treatment room in daylight, and the goniometer a physiotherapist lays along a
+ * joint to measure its range. The reading pages are PLASTER and LINEN with deep-navy INK; one cool,
+ * pale band (WINDOW LIGHT) for "What brings you in?"; three bands in NAVY, the colour of the treatment
+ * table (the first visit, the booking band, the footer). One accent, owner-editable — TAPE BLUE, the
+ * colour of kinesiology tape — a BRIGHT colour that carries INK text: every main button, the
+ * goniometer's moving arm, the chosen answer, the first visit's dial, the chosen day and time. On the
+ * light pages it is never text; on navy it is text-safe and sets the emphasised words.
+ *
+ * Type: Sora (geometric, round like a goniometer's dial) for headings and large figures, emphasised
+ * words dropped to a light weight; Public Sans for reading, labels and buttons.
+ *
+ * Token names are shared with the other Niche Pack starters (so booking.css reads the same
+ * everywhere); the comments say what each one is here.
+ */
+:root {
+  /* ── Colour ─────────────────────────────────────────────── */
+  --paper: #f5f2ec;          /* plaster — the reading pages */
+  --paper-2: #ebe5dc;        /* linen — the questions, quiet panels */
+  --mist: #e1e8e8;           /* window light — "What brings you in?" */
+  --raised: #fdfcfa;         /* cards, inputs, the booking sheet */
+  --oat: #f1ede6;            /* the booking summary */
+  --oat-deep: #ddd6cb;       /* frames while loading, skeletons */
+  --sage-100: #ece7df;
+  --sage-200: #d4ecf3;       /* tags, done steps (a tape-blue wash; ink on it 13:1) */
+  --rule: #d6cfc3;           /* hairlines (decorative) */
+  --line-input: #6a6a66;     /* input and icon-button borders (≥ 3:1) */
+  --line-soft: #8a8780;
+  --mark: #2f7a52;           /* the "open" dot */
+  --ink: #102131;            /* deep navy ink — 14.6:1 on plaster */
+  --ink-soft: #2e3d4c;       /* reading text — 9.9:1 */
+  --muted: #56626e;          /* secondary text — 5.6:1 on plaster, ≥ 4.98:1 on linen and mist */
+  --clay: #a3261c;           /* errors only (with words, never colour alone) */
+  --honey-wash: #f5f2ec;
+  --scrim: rgb(16 33 49 / 0.1);
+  --veil: rgb(10 22 34 / 0.66);
+  --clay-wash: color-mix(in oklab, var(--clay) 6%, var(--raised));
+  --mark-halo: color-mix(in oklab, var(--mark) 22%, transparent);
+  --grass: var(--ink);
+
+  /* Navy: the treatment table (fixed) — the first visit, the booking band, the sheet header, the footer. */
+  --spruce: #132a3e;
+  --spruce-2: #1b354c;
+  --spruce-3: #24405a;
+  --on-spruce: #f5f2ec;      /* 13.2:1 on navy */
+  --on-spruce-soft: #c9d2da; /* 9.6:1 */
+  --on-spruce-faint: #9dabb8; /* 6.3:1 (5.4:1 on navy-2) */
+  --spruce-line: rgb(245 242 236 / 0.14);
+  --chalk-line: rgb(245 242 236 / 0.42);
+  --draw-line: #2e3d4c;
+  --draw-fill: #fdfcfa;
+  --draw-fill-dark: #1b354c;
+
+  /* Kept for the shared booking styles. */
+  --skin: var(--paper-2);
+  --skin-2: var(--oat-deep);
+  --on-skin: var(--ink);
+  --on-skin-soft: var(--muted);
+  --skin-line: rgb(16 33 49 / 0.14);
+  --birch: var(--paper-2);
+  --birch-deep: var(--oat-deep);
+  --on-birch: var(--ink);
+  --on-birch-soft: var(--muted);
+  --lime: var(--paper-2);
+  --night: var(--spruce);
+  --night-2: var(--spruce-2);
+  --on-night: var(--on-spruce);
+  --on-night-soft: var(--on-spruce-soft);
+  --on-night-faint: var(--on-spruce-faint);
+  --night-line: var(--spruce-line);
+  --field: var(--spruce);
+  --on-field: var(--on-spruce);
+  --tracing: rgb(245 242 236 / 0.9);
+  --tracing-solid: #f5f2ec;
+  --tracing-edge: rgb(16 33 49 / 0.08);
+  --tracing-blur: 14px;
+
+  /* The booking sheet's header and the shared dark pieces: navy (booking.css reads "forest"). */
+  --forest: var(--spruce);
+  --forest-2: var(--spruce-2);
+  --forest-3: var(--spruce-3);
+  --on-forest: var(--on-spruce);
+  --on-forest-soft: var(--on-spruce-soft);
+  --on-forest-faint: var(--on-spruce-faint);
+  --forest-line: rgb(245 242 236 / 0.22);
+  --forest-line-strong: rgb(245 242 236 / 0.55);
+  --light: #ffffff;
+
+  /* Owner-editable (brand.accent) — set on <html> at run time: tape blue.
+     A BRIGHT colour that carries INK text (the editor checks any new colour at 4.5:1 against #102131).
+     Ink on it 6.8:1; as text on navy 6.1:1. On the light pages it only fills — never text, never the
+     only edge: borders and selected outlines are ink. */
+  --accent: #3cb4d6;
+  --accent-strong: color-mix(in oklab, var(--accent) 86%, #fff);
+  --accent-deep: color-mix(in oklab, var(--accent) 55%, #000);
+  --accent-ink: var(--ink);                                        /* "accent" text on plaster: ink */
+  --accent-on-ink: var(--accent);                                  /* accent text on navy */
+  --accent-tint: color-mix(in oklab, var(--accent) 24%, var(--raised));
+  --accent-wash: color-mix(in oklab, var(--accent) 12%, var(--raised));
+  --accent-glow: var(--accent);
+  --on-accent: var(--ink);
+  --on-accent-soft: rgb(16 33 49 / 0.8);
+  --accent-text: var(--ink);  /* links on the light pages: ink, underlined in tape blue */
+  --accent-edge: var(--ink);
+  --accent-line: var(--accent);
+  --focus: var(--ink);
+  --keyline: rgb(16 33 49 / 0.9);
+
+  /* Buttons: tape blue with ink letters, everywhere; hover lifts it lighter. */
+  --button: var(--accent);
+  --button-hover: var(--accent-strong);
+  --on-button: var(--ink);
+  --on-button-hover: var(--ink);
+
+  /* Kept for the shared booking styles (the scaffold's ornament tokens). */
+  --sight-color: var(--ink);
+  --sight-w: 2.75rem;
+  --sight-tick: 0.5625rem;
+  --sight-rule: 1px;
+  --staff-height: 2px;
+  --staff: linear-gradient(90deg, var(--accent) 0 100%);
+  --staff-on-dark: var(--staff);
+  --ticks-on-dark: var(--staff);
+  --tick-tall: var(--staff-height);
+  --marker-bar: 0.375rem;
+
+  /* The goniometer: the small section label and the first screen's large instance. */
+  --gonio-label: 2.75rem;
+  --gonio-hero: clamp(11rem, 8rem + 12vw, 21rem);
+
+  /* ── Type ───────────────────────────────────────────────── */
+  --font-display: 'Sora Variable', 'Sora', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Public Sans Variable', 'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans-display: var(--font-text);
+  --font-label: var(--font-text);
+  --font-mono: var(--font-text);
+
+  --text-micro: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: clamp(1rem, 0.97rem + 0.14vw, 1.0938rem);
+  --text-lg: clamp(1.0938rem, 1rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+  --text-3xl: clamp(2.125rem, 1.4rem + 2.9vw, 4.25rem);  /* section titles */
+  /* The first screen's headline: by width AND by height, so the action always shows. */
+  --text-hero: clamp(2.5rem, min(1.4rem + 4.6vw, 8.4svh), 5.5rem);
+  --text-dial: clamp(2.5rem, 1.8rem + 2.6vw, 4rem);       /* the length in the dial's centre */
+  --text-mega: clamp(4.5rem, 24vw, 30rem);               /* the name in the footer */
+  --text-numeral: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  --text-code: clamp(2rem, 1.7rem + 1.2vw, 2.5rem);
+  --text-step: clamp(1.75rem, 1.5rem + 1vw, 2.375rem);
+  --text-sheet: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-service: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-figure: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-price: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-fact: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-wordmark: 1.125rem;
+  --text-card: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-label: 0.75rem;
+
+  --leading-display: 1;
+  --leading-heading: 1;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
+  --tracking-display: -0.035em;
+  --tracking-eyebrow: 0.14em;
+  --tracking-button: 0.005em;
+  --tracking-code: 0.42em;
+  --tracking-tag: 0.1em;
+  --tracking-wordmark: 0;
+  --tracking-mono: 0.01em;
+  --tracking-label: 0.14em;
+
+  --weight-text: 400;
+  --weight-strong: 680;
+  --weight-medium: 560;
+  --weight-display: 500;     /* Sora — the headings */
+  --weight-eased: 250;       /* Sora — the emphasised (eased) words */
+  --weight-figure: 400;      /* Sora — lengths, prices, degrees */
+  --weight-light: 300;
+  --weight-sans-display: 600;
+  --weight-squeeze: 500;
+  --weight-load-from: 500;
+  --weight-mark: 600;        /* the wordmark */
+
+  --stretch-display: 100%;
+  --stretch-squeeze: 100%;
+  --stretch-start: 100%;
+  --stretch-label: 100%;
+  --stretch-text: 100%;
+
+  --heading-font: var(--font-display);
+  --heading-weight: var(--weight-display);
+  --heading-stretch: 100%;
+  --heading-tracking: -0.025em;
+  --heading-light-weight: 250;
+
+  --measure: 62ch;
+  --measure-lede: 42ch;
+  --measure-title: 14ch;
+
+  /* The line: its weight on the page, in drawings, and how fast it is drawn. */
+  --line-w: 1.5px;
+  --line-w-fine: 1.15px;
+  --line-w-bold: 2px;
+
+  /* ── Space ──────────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8.5rem;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  /* Vertical rhythm: three section paddings and one heading gap. */
+  --section-pad: clamp(4.5rem, 2rem + 5vw, 8.5rem);
+  --section-pad-feature: clamp(4rem, 2rem + 4.4vw, 7.5rem);
+  --section-pad-compact: clamp(3.5rem, 1.75rem + 3.4vw, 6rem);
+  --head-gap: clamp(2.25rem, 1.25rem + 2.8vw, 4.5rem);
+  --desk-pad: clamp(var(--space-5), 4vw, var(--space-8));
+  /* One centred shell for every section, header and band: words and photographs never drift to the
+     screen's edges on wide monitors — only the rails run edge to edge. */
+  --page-max: 100rem;
+  --header-height: 4.25rem;
+  --header-bar: 4.25rem;
+  --sheet-width: 60rem;
+
+  /* ── Sizes ──────────────────────────────────────────────── */
+  --tap: 2.75rem;
+  --control: 3.25rem;
+  --input: 3rem;
+  --chip: 2.75rem;
+  --day-cell: 2.75rem;
+  --day-card-w: 4rem;
+  --day-card-h: 5.25rem;
+  --dot: 0.3125rem;
+  --drop: 0.75rem;
+  --edge: 3px;
+  --hairline: 1px;
+  --rule-strong: 2px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --logo-height: 1.875rem;
+  --logo-max: 11rem;
+  --summary-width: 17rem;
+  --time-min: 6rem;
+  --label-col: 7rem;
+  --form-max: 34rem;
+  --code-width: 15rem;
+  --code-height: 4rem;
+  --sticky-offset: 6rem;
+  --status-dot: 0.5rem;
+  --skeleton-block: 20rem;
+  --skeleton-times: 9rem;
+
+  --label-col-wide: clamp(7.5rem, 3rem + 7vw, 13rem);
+  /* ── Shape ──────────────────────────────────────────────── */
+  /* Photographs with a softened clinic corner; cards a little rounder; buttons as pills. */
+  --radius-0: 0;
+  --radius-1: 4px;
+  --radius-2: 6px;
+  --radius-card: 10px;
+  --radius-photo: 6px;
+  --radius-photo-soft: 6px;
+  --radius-sign: 0.25rem;
+  --radius-button: 999px;
+  --radius-nail: 50%;
+  --radius-pill: 999px;
+  --shadow-soft: 0 -0.5rem 1.5rem var(--scrim);
+  --shadow-top: 0 0.5rem 1.5rem var(--scrim);
+  --shadow-print: 0 1.75rem 3rem -1.75rem rgb(16 33 49 / 0.35);
+  --shadow-sheet-paper: 0 1.25rem 2.5rem -1.25rem rgb(20 20 20 / 0.28), 0 0 0 1px var(--tracing-edge);
+  --shadow-sheet: -1.5rem 0 4rem rgb(18 18 18 / 0.25);
+  --shadow-option: 0 0.75rem 1.5rem -0.75rem rgb(20 20 20 / 0.3);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --dur-quick: 180ms;
+  --dur-step: 320ms;
+  --dur-enter: 900ms;
+  --dur-photo: 1100ms;
+  --dur-glide: 1400ms;
+  --dur-load: 900ms;         /* the line pulled under a heading's words */
+  --dur-draw: 2600ms;        /* a continuous line drawn from start to end */
+  --dur-sweep: 1600ms;       /* the goniometer's arm swinging to its angle */
+  --dur-sheet: 420ms;
+  --stagger: 90ms;
+  --dur-shimmer: 1600ms;
+  --dur-spin: 900ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A page settling: quick, then slow. */
+  --ease-spring: cubic-bezier(0.25, 1, 0.4, 1);
+  --ease-stretch: var(--ease-spring);
+  --glide-from: -6%;
+  --rise: 1.25rem;
+  --slide: -1.75rem;
+  --settle-scale: 1.03;
+  --hover-scale: 1.02;
+
+  /* ── Layers ─────────────────────────────────────────────── */
+  --layer-sticky: 5;
+  --layer-banner: 10;
+  --layer-header: 8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-quick: 1ms;
+    --dur-step: 1ms;
+    --dur-enter: 1ms;
+    --dur-photo: 1ms;
+    --dur-glide: 1ms;
+    --dur-load: 1ms;
+    --dur-draw: 1ms;
+    --dur-sweep: 1ms;
+    --dur-sheet: 1ms;
+    --stagger: 0ms;
+    --rise: 0px;
+    --slide: 0px;
+    --glide-from: 0%;
+    --settle-scale: 1;
+    --hover-scale: 1;
+    --weight-load-from: var(--weight-squeeze);
+  }
+}

@@ -1,0 +1,8 @@
+/*
+ * The packaged dashboard keeps its own design. The site brands it with one
+ * thing — its accent, per appearance (INTEGRATION.md §10). Range's accent is
+ * tape blue, a bright colour carrying dark ink text, in both modes. Owner monogram,
+ * primary buttons, Confirm, focus rings, selection and the schedule's "now" line follow it.
+ */
+:root .pbe-admin[data-mode='light'] { --pbe-accent: #3cb4d6; --pbe-accent-text: #102131; } /* ink on tape blue ≈6.8:1 */
+:root .pbe-admin[data-mode='dark']  { --pbe-accent: #3cb4d6; --pbe-accent-text: #102131; }
