@@ -1694,3 +1694,26 @@ html.js-reveal .gonio[data-reveal]:not(.is-in) .gonio__sweep {
     display: none;
   }
 }
+
+/* Long business names: src/lib/nameFit.ts marks them on <html>, and each takes the room this header really has. Short names stay as drawn. */
+[data-name] .site-header .wordmark__name { line-height: 1.1; }
+[data-name='medium'] .site-header .wordmark__name { font-size: clamp(1.28125rem, 5.87vw, 1.375rem); }
+[data-name='long'] .site-header .wordmark__name { font-size: clamp(0.9375rem, 4.79vw, 1.1875rem); }
+[data-name] .site-header .wordmark__descriptor { display: none; }
+@media (min-width: 768px) {
+  [data-name] .site-header .wordmark { flex-shrink: 1000; min-width: min-content; }
+  [data-name] .site-header .wordmark__name { flex-shrink: 1000; min-width: min-content; white-space: normal; text-wrap: balance; }
+  [data-name='medium'] .site-header .wordmark__name { font-size: 1.3125rem; }
+  [data-name='long'] .site-header .wordmark__name { font-size: 1rem; }
+  [data-name] .site-nav a { white-space: nowrap; }
+}
+/* Not enough room for a long name beside the links yet: the menu button stays a little longer. */
+@media (min-width: 960px) and (max-width: 1119.98px) {
+  [data-name='long'] .site-nav { display: none; }
+  [data-name='long'] .menu-toggle { display: inline-block; }
+  [data-name='long'] .phone-menu:not([hidden]) { display: block; }
+}
+/* The large name at the end of the page takes as many lines as it needs, each as wide as the screen allows. */
+[data-name] .site-footer__name { white-space: normal; overflow-wrap: normal; text-wrap: balance; line-height: 1; }
+[data-name='medium'] .site-footer__name { font-size: min(11.4vw, 2.3625rem); }
+[data-name='long'] .site-footer__name { font-size: min(9.4vw, 1.75rem); }
